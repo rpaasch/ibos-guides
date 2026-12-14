@@ -4,7 +4,7 @@ Tags: pwa, offline, accessibility, guide, app
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,9 @@ Ja, siderne, der kan ses i appen, kommer med i WordPress' almindelige søgning o
 Ja, hvis borgeren henter dem på siden "Installér appen" (på iPhone og iPad inde i den installerede app). Redaktøren kan slå det fra for den enkelte video.
 
 == Changelog ==
+
+= 1.3.1 =
+* Manifestet viser guidens navn og beskrivelse som almindelig tekst (fx "O&M-teknik" i stedet for "O&#038;M-teknik", når appen installeres).
 
 = 1.3.0 =
 * Guidernes sider findes nu også i hjemmesidens almindelige søgning. Kun sider, der kan ses i appen (udgivet, ikke skjult, uden adgangskode, med udgivne kapitler over sig). Resultatet viser "Side – Guide" og åbner siden i appen. Kan slås fra pr. guide ("Med i hjemmesidens søgning").

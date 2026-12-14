@@ -2,7 +2,7 @@
 
 Et WordPress-plugin til tilgængelige guide-apps (PWA), fx **O&M-teknik** og **Ledsageteknik**. Indholdet redigeres som almindelige sider i WordPress. Hver guide får sin egen adresse, kan lægges på hjemmeskærmen som en app og virker uden internet.
 
-- Den færdige plugin-fil hedder **`ibos-guides-<version>.zip`**, fx `ibos-guides-1.3.0.zip`, og ligger øverst i repoet.
+- Den færdige plugin-fil hedder **`ibos-guides-<version>.zip`**, fx `ibos-guides-1.3.1.zip`, og ligger øverst i repoet.
 - Pluginet rører ikke temaet. Appen vises i sit eget, enkle design i IBOS' farver.
 - Kræver WordPress 6.4 eller nyere og PHP 7.4 eller nyere. Testet på WordPress 7.1.4 (samme version som ibos.dk) med PHP 8.3. Begrænsningen af overskrifter til H2–H4 kræver WordPress 6.7.
 
