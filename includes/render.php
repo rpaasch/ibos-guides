@@ -521,10 +521,15 @@ function ibos_guides_videos_section( $videos ) {
 function ibos_guides_manifest( $guide ) {
 	$s    = ibos_guides_settings( $guide );
 	$base = ibos_guides_base_url( $guide );
+	// Manifestet er JSON, ikke HTML: WordPress' titler er HTML-kodet (fx "O&#038;M"), så de
+	// afkodes til almindelig tekst – ellers ser borgeren "O&#038;M-teknik", når appen installeres.
+	$plain = function ( $t ) {
+		return trim( html_entity_decode( wp_strip_all_tags( (string) $t ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	};
 	return array(
-		'name'             => get_the_title( $guide ),
-		'short_name'       => $s['short_name'],
-		'description'      => has_excerpt( $guide ) ? get_the_excerpt( $guide ) : '',
+		'name'             => $plain( get_the_title( $guide ) ),
+		'short_name'       => $plain( $s['short_name'] ),
+		'description'      => has_excerpt( $guide ) ? $plain( get_the_excerpt( $guide ) ) : '',
 		'lang'             => 'da',
 		'dir'              => 'ltr',
 		'id'               => $base,
