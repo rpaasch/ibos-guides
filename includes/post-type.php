@@ -234,6 +234,10 @@ function ibos_guides_box_settings( $post ) {
 			<p class="description" id="ibg-a11y-help"><?php esc_html_e( 'Link til IBOS\' tilgængelighedserklæring (fx på was.digst.dk). Vises nederst på alle sider i appen. Offentlige myndigheder skal have en.', 'ibos-guides' ); ?></p>
 		</div>
 		<div class="ibg-field" style="margin:1.25em 0;padding-top:1em;border-top:1px solid #ddd">
+			<p style="margin:0 0 .35em"><label><input type="checkbox" name="ibg_site_search" value="1" <?php checked( '1', $s['site_search'] ); ?> aria-describedby="ibg-site-search-help"> <strong><?php esc_html_e( 'Med i hjemmesidens søgning', 'ibos-guides' ); ?></strong></label></p>
+			<p class="description" id="ibg-site-search-help"><?php esc_html_e( 'Guidens sider kan findes, når man søger på hjemmesiden (ikke kun i appen). Resultatet åbner siden i appen. Kun sider, der kan ses i appen, kommer med.', 'ibos-guides' ); ?></p>
+		</div>
+		<div class="ibg-field" style="margin:1.25em 0;padding-top:1em;border-top:1px solid #ddd">
 			<p style="margin:0 0 .35em"><strong><label for="ibg-menu"><?php esc_html_e( 'Menuvisning', 'ibos-guides' ); ?></label></strong></p>
 			<select id="ibg-menu" name="ibg_menu" class="widefat" aria-describedby="ibg-menu-help">
 				<option value="tiles" <?php selected( $s['menu'], 'tiles' ); ?>><?php esc_html_e( 'Felter', 'ibos-guides' ); ?></option>
@@ -436,6 +440,7 @@ function ibos_guides_save( $post_id, $post ) {
 			}
 			update_post_meta( $post_id, '_ibg_publisher', sanitize_text_field( ibos_guides_post_str( 'ibg_publisher' ) ) );
 			update_post_meta( $post_id, '_ibg_colophon', sanitize_text_field( ibos_guides_post_str( 'ibg_colophon' ) ) );
+			update_post_meta( $post_id, '_ibg_site_search', empty( $_POST['ibg_site_search'] ) ? '0' : '1' );
 			update_post_meta( $post_id, '_ibg_a11y_url', esc_url_raw( ibos_guides_post_str( 'ibg_a11y_url' ), array( 'http', 'https' ) ) );
 			$menu = sanitize_key( ibos_guides_post_str( 'ibg_menu' ) );
 			update_post_meta( $post_id, '_ibg_menu', 'list' === $menu ? 'list' : 'tiles' );

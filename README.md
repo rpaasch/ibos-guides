@@ -2,7 +2,7 @@
 
 Et WordPress-plugin til tilgængelige guide-apps (PWA), fx **O&M-teknik** og **Ledsageteknik**. Indholdet redigeres som almindelige sider i WordPress. Hver guide får sin egen adresse, kan lægges på hjemmeskærmen som en app og virker uden internet.
 
-- Den færdige plugin-fil hedder **`ibos-guides-<version>.zip`**, fx `ibos-guides-1.2.0.zip`, og ligger øverst i repoet.
+- Den færdige plugin-fil hedder **`ibos-guides-<version>.zip`**, fx `ibos-guides-1.3.0.zip`, og ligger øverst i repoet.
 - Pluginet rører ikke temaet. Appen vises i sit eget, enkle design i IBOS' farver.
 - Kræver WordPress 6.4 eller nyere og PHP 7.4 eller nyere. Testet på WordPress 7.1.4 (samme version som ibos.dk) med PHP 8.3. Begrænsningen af overskrifter til H2–H4 kræver WordPress 6.7.
 
@@ -106,9 +106,17 @@ Findes på guidens øverste side i boksen **App-indstillinger** i panelet til h�
 | **Udgiver** | Står nederst på alle sider, fx "Udgivet af IBOS – Instituttet for Blinde og Svagsynede". |
 | **Kolofon** | Valgfri ekstra linje nederst, fx forfatter eller hvornår indholdet sidst er gennemgået. |
 | **Tilgængelighedserklæring** | Link til IBOS' tilgængelighedserklæring (fx på was.digst.dk). Vises nederst på alle sider. Offentlige myndigheder skal have en. |
+| **Med i hjemmesidens søgning** | Slået til som standard. Guidens sider kan findes, når man søger på hjemmesiden, fx ibos.dk, og ikke kun i appen. Se "Hjemmesidens søgning" herunder. |
 | **Menuvisning** | Hvordan kapitler og sider vises på forsiden og kapitelsiderne: **Felter** (store, lette at ramme på telefon) eller **Liste** (enkel, god ved mange punkter). Skærmlæsere læser begge ens. Den enkelte side kan vælge anderledes under "Visning". |
 
 **Uddrag** (panelet til højre) er guidens korte beskrivelse; den bruges, når appen installeres, og i søgemaskiner.
+
+### Hjemmesidens søgning
+Guidernes sider kommer med, når man søger på hjemmesiden (WordPress' almindelige søgning, fx søgefeltet i temaet). I resultatet står guidens navn efter titlen, fx *"Sådan skifter man side – Ledsageteknik"*, og linket åbner siden i appen.
+
+Kun sider, borgerne kan se i appen, kommer med. Sider, der er kladder, private, adgangskodebeskyttede eller skjult i menuen, er ikke med, og det samme gælder sider under et kapitel, der ikke er udgivet. Det gælder også for indloggede redaktører. Slå det fra for en enkelt guide med **Med i hjemmesidens søgning** i App-indstillinger.
+
+Søgninger, der selv vælger en indholdstype (fx `?post_type=post`), ændres ikke. Bruger sitet et søgeplugin (Relevanssi, SearchWP …), skal guide-siderne (post type `ibos_guide_page`) evt. slås til i pluginets indstillinger.
 
 ### En ny guide
 Vælg **Guides → Ny guide**, giv siden en titel, udfyld app-indstillingerne, og udgiv. Opret derefter kapitler og sider fra **Guides → Oversigt**.
@@ -147,6 +155,16 @@ Appen bruger ingen cookies, sporing eller eksterne tjenester. Gemte sider og hen
 ### Opdatering
 Upload den nye zip (**Plugins → Tilføj nyt plugin → Upload plugin**), og vælg **"Erstat nuværende med uploadet"**. Eksisterende guides, indstillinger og adresser bevares. Borgerne får den nye version, næste gang de åbner appen med internet.
 
+Brug altid plugin-filen `ibos-guides-<version>.zip` – ikke GitHubs grønne knap **Code → Download ZIP**. GitHubs zip giver mappen `ibos-guides-main` i stedet for `ibos-guides`, og så kan WordPress ikke se, at det er det samme plugin.
+
+**Er pluginet installeret fra GitHubs zip** (mappen `ibos-guides-main` på serveren), så skift sådan. De to kopier hedder begge "IBOS Guides" på listen over plugins – skeln mellem dem på versionsnummeret:
+1. Upload `ibos-guides-<version>.zip` under **Plugins → Tilføj nyt plugin → Upload plugin**, og tryk **Installér nu**. Aktivér den **ikke** endnu – to kopier kan ikke være aktive samtidig.
+2. På **Plugins**: **Deaktivér** den gamle "IBOS Guides" (den med det laveste versionsnummer, fx 1.2.0). Apps og adresser svarer "ikke fundet" i de få sekunder, indtil næste trin er gjort – borgernes installerede apps virker imens videre og slettes ikke.
+3. **Aktivér** den nye "IBOS Guides" (det nye versionsnummer). Åbn en guides adresse, og tjek, at appen virker.
+4. **Slet** den gamle, deaktiverede kopi. Guider, indstillinger og billeder bevares; ikoner og app-adresser bygges selv igen.
+
+Fremover kan du opdatere med "Erstat nuværende med uploadet".
+
 ### Cache-plugins og CDN
 Undtag guidernes adresser, fx `/guides/om-teknik/`, fra sidecache i cache-plugins (WP Rocket, LiteSpeed, W3 Total Cache …) og CDN. Gælder især `…/sw.js`, `…/manifest.webmanifest` og `…/search-index.json`. Ellers får brugerne ikke nye versioner. Pluginet sætter selv `DONOTCACHEPAGE` og `Cache-Control: no-cache`, men ikke alle cache-lag respekterer det.
 
@@ -169,6 +187,7 @@ Undtag guidernes adresser, fx `/guides/om-teknik/`, fra sidecache i cache-plugin
 | `ibos-guides.php` | Plugin-header, indlæsning, aktivering/deaktivering |
 | `includes/post-type.php` | Post typen `ibos_guide_page` (hierarkisk), App-indstillinger, gem, adresse- og kontrasttjek, papirkurv, listevisning |
 | `includes/admin-tree.php` | Guides → Oversigt (træ, træk og slip, flyt, kopiér, papirkurv), boksen Placering og forhåndsvisning (kun redaktører) |
+| `includes/search.php` | Guide-sider i hjemmesidens søgning (kun sider, der er synlige i appen) |
 | `includes/editor.php` | Skabeloner, mønstre, tilladte blokke, video i appen (offline-markering, videoliste) |
 | `includes/guide.php` | Indstillinger, sidetræ, adresser, version, tilgængelighedstjek |
 | `includes/router.php` | Rewrite-regel pr. guide; serverer sider, `sw.js`, manifest, søgeindeks og ikoner; "410 Gone" og afmeldings-service worker på tidligere adresser |

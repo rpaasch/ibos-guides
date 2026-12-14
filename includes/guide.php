@@ -25,6 +25,7 @@ function ibos_guides_defaults() {
 		'publisher'  => 'Udgivet af IBOS – Instituttet for Blinde og Svagsynede',
 		'colophon'   => '',
 		'a11y_url'   => '',
+		'site_search' => '1',
 		'menu'       => 'tiles',
 	);
 }
@@ -57,6 +58,7 @@ function ibos_guides_settings( $guide ) {
 	}
 	$s['menu']     = 'list' === $s['menu'] ? 'list' : 'tiles';
 	$s['a11y_url'] = esc_url_raw( (string) $s['a11y_url'], array( 'http', 'https' ) );
+	$s['site_search'] = '0' === (string) $s['site_search'] ? '0' : '1';
 	return $s;
 }
 
