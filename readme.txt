@@ -4,7 +4,7 @@ Tags: pwa, offline, accessibility, guide, app
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,11 +61,20 @@ Markér det som dekorativt i billedblokkens indstillinger, og lad alt-teksten v�
 
 Installerede apps virker videre med det gemte indhold. De fjerner sig først, når en guide gøres privat, slettes eller får ny adresse.
 
+= Kommer guiderne med i hjemmesidens søgning? =
+
+Ja, siderne, der kan ses i appen, kommer med i WordPress' almindelige søgning og linker til appen. Det kan slås fra pr. guide i App-indstillinger.
+
 = Kan videoer ses uden internet? =
 
 Ja, hvis borgeren henter dem på siden "Installér appen" (på iPhone og iPad inde i den installerede app). Redaktøren kan slå det fra for den enkelte video.
 
 == Changelog ==
+
+= 1.3.0 =
+* Guidernes sider findes nu også i hjemmesidens almindelige søgning. Kun sider, der kan ses i appen (udgivet, ikke skjult, uden adgangskode, med udgivne kapitler over sig). Resultatet viser "Side – Guide" og åbner siden i appen. Kan slås fra pr. guide ("Med i hjemmesidens søgning").
+* Selvreparation: mangler listen over app-adresser (fx efter at en gammel kopi af pluginet er slettet), bygges den igen automatisk.
+* README: sådan skifter man fra en installation fra GitHubs "Download ZIP" (mappen ibos-guides-main) til plugin-filen.
 
 = 1.2.0 =
 * Oversigt: træk og slip sider og kapitler – også mellem kapitler. ↑/↓ og "Flyt til kapitlet" virker uden mus.
